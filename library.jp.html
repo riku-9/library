@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+<meta charset="UTF-8">
+<title>Library Menu</title>
+
+<style>
+    body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f7f7f7;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        margin-top: 0;
+        color: #333;
+    }
+
+    .username {
+        font-size: 18px;
+        margin-bottom: 15px;
+    }
+
+    nav ul {
+        list-style-type: none;
+        display: flex;
+        gap: 20px;
+        padding-left: 0;
+    }
+
+    nav li a {
+        text-decoration: none;
+        color: #005bbb;
+        font-size: 16px;
+        padding: 8px 12px;
+        border-radius: 5px;
+        transition: 0.2s;
+    }
+
+    nav li a:hover {
+        background: #005bbb;
+        color: white;
+    }
+
+    .admin-msg {
+        margin: 10px 0;
+        padding: 10px;
+        background: #ffe9b3;
+        border-left: 5px solid #ffbb33;
+    }
+
+    .logout {
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+        color: #d9534f;
+        font-weight: bold;
+        transition: 0.2s;
+    }
+
+    .logout:hover {
+        color: #b52b27;
+    }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>メインページ</h2>
+
+    <div class="username">
+        こんにちは、<strong>[[${#authentication.principal.username}]]</strong> さん
+    </div>
+
+    <div sec:authorize="hasRole('ROLE_ADMIN')" class="admin-msg">
+        管理者権限を持っています
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/search">本を探す</a></li>
+            <li sec:authorize-url="/admin"><a href="/create">新規登録</a></li>
+            <li sec:authorize-url="/admin"><a href="/list">図書一覧</a></li>
+        </ul>
+    </nav>
+
+    <div sec:authorize-url="/admin" style="margin-top: 20px;">
+        <a href="/admin">▶ 管理者ページへ</a>
+    </div>
+
+    <a href="/logout" class="logout">▶ ログアウト</a>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	管理者用<br>
+
+<form th:action="@{/userSave}" method="post">
+	
+	ユーザ名<input type="text" name="username" ><br>
+	パスワード<input type="text" name="password"><br>
+	ロール
+    
+    管理者<input type="radio" name="role" value="ADMIN" checked><br>
+     一般ユーザー<input type="radio" name="role" value="USER" checked><br>
+    <input type="hidden" name="enable" value="true"><br>
+    
+    
+	<input type="submit" value="登録">
+	
+	
+
+</form>
+<a href="/logout">ログアウト</a>
+
+</body>
+</html>

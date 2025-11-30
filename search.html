@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>詳細蔵書検索:愛知県図書館</title>
+
+<style>
+/* 全体 */
+body{
+	background-color: #FFFAF0;
+	font-family: "Yu Gothic", "Hiragino Sans", sans-serif;
+	margin: 0;
+	padding: 0;
+}
+
+/* ヘッダーエリア */
+.site-menu{
+	background-color: white;
+	padding: 25px 0 10px 0;
+	box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.logo{
+	padding-left: 60px;
+	font-size: 28px;
+	font-weight: bold;
+	color: #2d3e29;
+}
+
+.site-menu ul{
+	list-style-type: none;
+	display: flex;
+	padding-left: 60px;
+	margin-top: 15px;
+}
+
+.site-menu li{
+	padding: 0 15px;
+}
+
+.site-menu a{
+	text-decoration: none;
+	color: #2d3e29;
+	font-weight: 500;
+	font-size: 16px;
+}
+
+.site-menu a:hover{
+	color: darkgreen;
+	text-decoration: underline;
+}
+
+/* タイトル */
+h1{
+	padding-left: 60px;
+	margin-top: 40px;
+	color: #2d3e29;
+	font-size: 26px;
+}
+
+/* 検索フォーム */
+form{
+	padding-left: 60px;
+	margin-top: 20px;
+}
+
+input[type="text"] {
+	padding: 7px 10px;
+	margin-right: 8px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	width: 180px;
+	font-size: 14px;
+}
+
+input[type="text"]:focus{
+	border-color: darkgreen;
+	outline: none;
+}
+
+.btn{
+	color: white;
+	background-color: darkgreen;
+	padding: 7px 15px;
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+.btn:hover{
+	background-color: #0a5a0a;
+}
+
+/* 検索結果エリア */
+.result-area{
+	padding-left: 60px;
+	margin-top: 30px;
+	width: 80%;
+}
+
+table {
+	margin-top: 15px;
+	border-collapse: collapse;
+	width: 100%;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+th, td {
+	border: 1px solid #ccc;
+	padding: 10px;
+	text-align: left;
+	font-size: 15px;
+}
+
+th {
+	background-color: #e5e5e5;
+	color: #333;
+}
+
+tbody tr:nth-child(odd){
+	background-color: #fafafa;
+}
+
+tbody tr:hover{
+	background-color: #f0f9f0;
+}
+</style>
+</head>
+
+<body>
+	
+<!-- ヘッダー -->
+<div class="site-menu">
+	<div class="logo">図書館</div>
+	<nav>
+		<ul>
+			<li><a href="library.jp">トップメニュー</a></li>
+				
+		</ul>
+	</nav>
+</div>
+
+<h1>蔵書検索</h1>
+
+<!-- 検索フォーム -->
+<form action="/search" method="get" th:object="${library}">
+    <input type="text" th:field="*{title}" placeholder="タイトル" />
+    <input type="text" th:field="*{author}" placeholder="著者名" />
+    <input type="text" th:field="*{publisher}" placeholder="出版社" />
+    <button class="btn" type="submit">検索</button>
+</form>
+
+<!-- 検索結果 -->
+<div class="result-area" th:if="${#lists.isEmpty(libraryList)} == false">
+    <h2>検索結果</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>タイトル</th>
+                <th>著者</th>
+                <th>出版社</th>
+                <th>ISBN</th>
+                <th>出版日</th>
+                <th>貸出状態</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="lib : ${libraryList}">
+                <td th:text="${lib.title}">タイトル</td>
+                <td th:text="${lib.author}">著者</td>
+                <td th:text="${lib.publisher}">出版社</td>
+                <td th:text="${lib.isbn}">ISBN</td>
+                <td th:text="${lib.published}">出版日</td>
+                <td th:text="${lib.borrowed} ? '貸出中' : '利用可能'">貸出状態</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

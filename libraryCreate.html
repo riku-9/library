@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        max-width: 500px;
+        margin: 40px auto;
+        background: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    form p {
+        margin-bottom: 15px;
+    }
+    input[type="text"] {
+        width: 100%;
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+    .btn-submit {
+        background: #4CAF50;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+    .btn-back {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #888;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+</style>
+</head>
+<body>
+	
+	<form th:action="@{/save}" method="post">
+		<p>
+			タイトル
+			<input type="text" th:field="${library.title}">
+		</p>
+		
+		<p>
+			著者
+			<input type="text" th:field="${library.author}">
+		</p>
+		
+		<p>
+			出版社
+			<input type="text" th:field="${library.publisher}">
+		</p>
+		
+		<p>
+			ISBN
+			<input type="text" th:field="${library.isbn}">
+		</p>
+		
+		<p>
+			日刊
+			<input type="text" th:field="${library.published}">
+		</p>
+		
+		<input type="submit" value="登録" class="btn-submit">
+	</form>
+
+	<!-- 🔙 戻るボタン -->
+	<a href="/library.jp" class="btn-back">戻る</a>
+
+</body>
+</html>
